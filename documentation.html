@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThirdProj JavaDoc - Project Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .toc {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .toc ul {
+            list-style-position: inside;
+            margin-left: 20px;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .toc a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .section h2 {
+            color: #667eea;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .subsection h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .package-info {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .class-doc {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .class-header {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+            border-left: 4px solid #667eea;
+        }
+        .method-doc {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .method-sig {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            overflow-x: auto;
+            margin-bottom: 10px;
+        }
+        .description {
+            margin: 10px 0;
+            color: #555;
+        }
+        .params, .returns {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 3px solid #667eea;
+        }
+        .params h4, .returns h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .param {
+            margin: 5px 0;
+            padding-left: 15px;
+        }
+        .interface-doc {
+            background: #f0f7ff;
+            border: 1px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .interface-header {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .code {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .package-structure {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ThirdProj</h1>
+        <p>Java Project Documentation</p>
+    </header>
+
+    <div class="container">
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#overview">Project Overview</a></li>
+                <li><a href="#package-structure">Package Structure</a></li>
+                <li><a href="#interfaces">Interfaces</a>
+                    <ul>
+                        <li><a href="#ifacefuna">IFaceFunA</a></li>
+                        <li><a href="#ifacefunb">IFaceFunB</a></li>
+                        <li><a href="#ifacefunc">IFaceFunC</a></li>
+                        <li><a href="#ifacefund">IFaceFunD</a></li>
+                    </ul>
+                </li>
+                <li><a href="#classes">Classes</a>
+                    <ul>
+                        <li><a href="#myclsa">MyClsA</a></li>
+                        <li><a href="#myclsb">MyClsB</a></li>
+                        <li><a href="#myclsc">MyClsC</a></li>
+                        <li><a href="#myclsd">MyClsD</a></li>
+                        <li><a href="#myclse">MyClsE</a></li>
+                        <li><a href="#myclsmaina">MyClsMainA</a></li>
+                        <li><a href="#myclsmainb">MyClsMainB</a></li>
+                        <li><a href="#myutilclsa">MyUtilClsA</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Overview -->
+        <div class="section" id="overview">
+            <h2>Project Overview</h2>
+            <p>ThirdProj is a Java project demonstrating functional programming concepts, lambda expressions, method references, and threading in Java 8+. The project showcases:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><span class="highlight">Functional Interfaces</span> - Four functional interfaces for different operations</li>
+                <li><span class="highlight">Lambda Expressions</span> - Using lambda expressions for concise functional code</li>
+                <li><span class="highlight">Method References</span> - Static and instance method references</li>
+                <li><span class="highlight">String Operations</span> - Reversing strings using StringBuffer and StringBuilder</li>
+                <li><span class="highlight">Threading</span> - Multi-threaded execution with Runnable</li>
+                <li><span class="highlight">Collection Operations</span> - List manipulation and iteration</li>
+            </ul>
+        </div>
+
+        <!-- Package Structure -->
+        <div class="section" id="package-structure">
+            <h2>Package Structure</h2>
+            <div class="package-structure">
+                <strong>co.sa</strong> - Root package
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>co.sa.inte</strong> - Contains 4 functional interfaces</li>
+                    <li><strong>co.sa.cls</strong> - Contains 8 implementation classes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interfaces Section -->
+        <div class="section" id="interfaces">
+            <h2>Interfaces Documentation</h2>
+
+            <!-- IFaceFunA -->
+            <div class="interface-doc" id="ifacefuna">
+                <div class="interface-header">IFaceFunA</div>
+                <p><strong>Package:</strong> co.sa.inte</p>
+                <div class="description">
+                    <p><strong>Purpose:</strong> Functional interface for string reversal operations.</p>
+                    <p><strong>Used By:</strong> MyClsA, MyClsB via method references</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">String retRev(String a)</div>
+                    <div class="description">Returns the reversed string.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - Input string to reverse</div>
+                    </div>
+                    <div class="returns">
+                        <h4>Returns:</h4>
+                        <p>Reversed string</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IFaceFunB -->
+            <div class="interface-doc" id="ifacefunb">
+                <div class="interface-header">IFaceFunB</div>
+                <p><strong>Package:</strong> co.sa.inte</p>
+                <div class="description">
+                    <p><strong>Purpose:</strong> Functional interface for no-argument operations (constructor reference).</p>
+                    <p><strong>Used By:</strong> MyClsMainA with MyClsD constructor reference</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">void methA()</div>
+                    <div class="description">Executes an operation with no arguments.</div>
+                </div>
+            </div>
+
+            <!-- IFaceFunC -->
+            <div class="interface-doc" id="ifacefunc">
+                <div class="interface-header">IFaceFunC</div>
+                <p><strong>Package:</strong> co.sa.inte</p>
+                <div class="description">
+                    <p><strong>Purpose:</strong> Functional interface for two-integer operations.</p>
+                    <p><strong>Used By:</strong> MyClsE with MyUtilClsA::secMeth method reference</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">void methDep(Integer a, Integer b)</div>
+                    <div class="description">Executes operation with two integer parameters.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - First integer parameter</div>
+                        <div class="param"><strong>b</strong> - Second integer parameter</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IFaceFunD -->
+            <div class="interface-doc" id="ifacefund">
+                <div class="interface-header">IFaceFunD</div>
+                <p><strong>Package:</strong> co.sa.inte</p>
+                <div class="description">
+                    <p><strong>Purpose:</strong> Functional interface for list combination operations.</p>
+                    <p><strong>Used By:</strong> MyClsE with MyUtilClsA::retCom method reference</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">List&lt;String&gt; retListComb(List&lt;String&gt; a, List&lt;String&gt; b)</div>
+                    <div class="description">Combines two string lists into one.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - First list of strings</div>
+                        <div class="param"><strong>b</strong> - Second list of strings</div>
+                    </div>
+                    <div class="returns">
+                        <h4>Returns:</h4>
+                        <p>Combined list containing all strings from both lists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classes Section -->
+        <div class="section" id="classes">
+            <h2>Classes Documentation</h2>
+
+            <!-- MyClsA -->
+            <div class="class-doc" id="myclsa">
+                <div class="class-header">class MyClsA</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Provides string reversal using StringBuffer. Contains static method for reversing strings.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static String revStra(String a)</div>
+                    <div class="description">Reverses the input string using StringBuffer.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - String to reverse</div>
+                    </div>
+                    <div class="returns">
+                        <h4>Returns:</h4>
+                        <p>Reversed string</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MyClsB -->
+            <div class="class-doc" id="myclsb">
+                <div class="class-header">class MyClsB</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Provides string reversal using StringBuilder. Instance method for reversing strings.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public String retRevaa(String a)</div>
+                    <div class="description">Reverses the input string using StringBuilder.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - String to reverse</div>
+                    </div>
+                    <div class="returns">
+                        <h4>Returns:</h4>
+                        <p>Reversed string</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MyClsC -->
+            <div class="class-doc" id="myclsc">
+                <div class="class-header">class MyClsC</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Constructor demonstrating iterative loop from 1 to 10 with console output.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public MyClsC()</div>
+                    <div class="description">Constructor that prints loop iterations 1 through 10 with message "Now looping at i".</div>
+                </div>
+            </div>
+
+            <!-- MyClsD -->
+            <div class="class-doc" id="myclsd">
+                <div class="class-header">class MyClsD</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Constructor demonstrating logarithm calculation for numbers 1 to 10.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public MyClsD()</div>
+                    <div class="description">Constructor that calculates and prints natural logarithm for each number from 1 to 10.</div>
+                </div>
+            </div>
+
+            <!-- MyClsE -->
+            <div class="class-doc" id="myclse">
+                <div class="class-header">class MyClsE</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Demonstrates functional interface usage with method references and list operations. Contains main method showcasing list combination.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static void main(String[] args)</div>
+                    <div class="description">Main execution method that combines two lists of famous scientists and prints merged results.</div>
+                </div>
+            </div>
+
+            <!-- MyClsMainA -->
+            <div class="class-doc" id="myclsmaina">
+                <div class="class-header">class MyClsMainA</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Demonstrates various functional interface implementations including static method references, instance method references, and lambda expressions. Main entry point for string manipulation examples.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static void myMeth()</div>
+                    <div class="description">Static method printing Spanish greeting message.</div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static void myMetha()</div>
+                    <div class="description">Static method printing Italian greeting message.</div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public void saHeRus(String a)</div>
+                    <div class="description">Instance method printing Russian greeting with personalized name.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - Person's name</div>
+                    </div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static void main(String[] args)</div>
+                    <div class="description">Main entry point demonstrating constructor method reference with MyClsD.</div>
+                </div>
+            </div>
+
+            <!-- MyClsMainB -->
+            <div class="class-doc" id="myclsmainb">
+                <div class="class-header">class MyClsMainB</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Demonstrates threading and mathematical operations. Uses Runnable with method references and constructors to execute concurrent operations.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public MyClsMainB()</div>
+                    <div class="description">Constructor calculating and printing logarithm for numbers 1 to 100.</div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static void methFirst()</div>
+                    <div class="description">Static method calculating and printing square root for numbers 1 to 100.</div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public void methSec()</div>
+                    <div class="description">Instance method calculating and printing power (x^2) for numbers 1 to 100.</div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public static void main(String[] args)</div>
+                    <div class="description">Main method demonstrating threading with static method reference, instance method reference, and constructor reference. Outputs maximum of three integers.</div>
+                </div>
+            </div>
+
+            <!-- MyUtilClsA -->
+            <div class="class-doc" id="myutilclsa">
+                <div class="class-header">class MyUtilClsA</div>
+                <p><strong>Package:</strong> co.sa.cls</p>
+                <div class="description">
+                    <p>Utility class providing functional operations using BiPredicate and BiFunction. Supports comparison and list combination operations.</p>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public void secMeth(Integer a, Integer b)</div>
+                    <div class="description">Compares two integers using BiPredicate and prints relationship assessment. Determines if first is greater than second.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - First integer to compare</div>
+                        <div class="param"><strong>b</strong> - Second integer to compare</div>
+                    </div>
+                </div>
+                <div class="method-doc">
+                    <div class="method-sig">public List&lt;String&gt; retCom(List&lt;String&gt; a, List&lt;String&gt; b)</div>
+                    <div class="description">Combines two lists using BiFunction. Appends all elements from list b to list a.</div>
+                    <div class="params">
+                        <h4>Parameters:</h4>
+                        <div class="param"><strong>a</strong> - First list (recipient)</div>
+                        <div class="param"><strong>b</strong> - Second list (donor)</div>
+                    </div>
+                    <div class="returns">
+                        <h4>Returns:</h4>
+                        <p>Combined list with all elements</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Concepts -->
+        <div class="section">
+            <h2>Key Concepts Used</h2>
+            <div class="subsection">
+                <h3>Functional Interfaces</h3>
+                <p>Single abstract method interfaces decorated with @FunctionalInterface annotation, enabling lambda expressions and method references.</p>
+            </div>
+            <div class="subsection">
+                <h3>Method References</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Static Method Reference:</strong> <span class="code">ClassName::methodName</span></li>
+                    <li><strong>Instance Method Reference:</strong> <span class="code">instance::methodName</span></li>
+                    <li><strong>Constructor Reference:</strong> <span class="code">ClassName::new</span></li>
+                </ul>
+            </div>
+            <div class="subsection">
+                <h3>Lambda Expressions</h3>
+                <p>Concise implementation of single-method interfaces using <span class="code">(parameters) -> body</span> syntax.</p>
+            </div>
+            <div class="subsection">
+                <h3>Threading</h3>
+                <p>Multi-threaded execution using Runnable interface with Thread class.</p>
+            </div>
+            <div class="subsection">
+                <h3>Built-in Functional Interfaces</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>BiPredicate:</strong> Takes two arguments, returns boolean</li>
+                    <li><strong>BiFunction:</strong> Takes two arguments, returns result</li>
+                    <li><strong>Runnable:</strong> No argument, no return</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Usage Guide -->
+        <div class="section">
+            <h2>Quick Reference</h2>
+            <div class="subsection">
+                <h3>Running Main Classes</h3>
+                <div class="code">
+java co.sa.cls.MyClsMainA      // String reversal demonstrations<br>
+java co.sa.cls.MyClsMainB      // Threading and math operations<br>
+java co.sa.cls.MyClsE          // List combination example
+                </div>
+            </div>
+            <div class="subsection">
+                <h3>String Reversal Options</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>StringBuffer:</strong> Thread-safe, synchronous (MyClsA)</li>
+                    <li><strong>StringBuilder:</strong> Fast, non-thread-safe (MyClsB)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ThirdProj - Java Functional Programming Examples</p>
+        <p>Generated Documentation</p>
+    </footer>
+</body>
+</html>
